@@ -1,50 +1,116 @@
-# Welcome to your Expo app 👋
+KampusMarket
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplikasi marketplace jual-beli barang bekas mahasiswa, dibangun sebagai proyek UAS Praktikum Pemrograman Mobile — React Native & Expo.
 
-## Get started
+Program Studi Teknik Informatika — Fakultas Teknik — Universitas Islam Riau
 
-1. Install dependencies
 
-   ```bash
-   npm install
-   ```
+👥 Anggota Kelompok
 
-2. Start the app
+NamaNIMKontribusi[Nama Kamu][NIM Kamu]Development (UI, Navigasi, State Management, Networking)[Nama Rekan][NIM Rekan][contoh: Dokumentasi, Testing, Video Demo]
 
-   ```bash
-   npx expo start
-   ```
 
-In the output, you'll find options to open the app in a
+📱 Deskripsi Aplikasi
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+KampusMarket adalah MVP aplikasi marketplace yang memungkinkan mahasiswa untuk menjelajahi, mencari, dan membeli barang bekas dari sesama mahasiswa. Data produk diambil dari DummyJSON API, dan proses login disimulasikan menggunakan endpoint autentikasi DummyJSON.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+Desain visual aplikasi mengusung gaya "Organic / Natural" — warna earthy (moss green, terracotta, sand), bentuk lembut, dan tipografi hangat (Fraunces & Nunito).
 
-## Get a fresh project
 
-When you're ready, run:
+✨ Fitur yang Diimplementasikan
 
-```bash
-npm run reset-project
-```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+ Layout (Flexbox) — 3 halaman utama (Login, Katalog, Detail Produk), responsif di berbagai ukuran layar
+ Komponen Reusable — Button, InputField, ProductCard dipakai berulang di seluruh halaman
+ Lists — FlatList untuk katalog produk dan daftar keranjang
+ State & Hooks — Pencarian & filter kategori real-time (useMemo), Context API untuk Auth & Cart
+ Form — Halaman Login & Register dengan validasi (email, panjang password, kelengkapan nama)
+ Navigasi — Tab bar (Home, Keranjang, Profil), wajib login sebelum akses menu utama, navigasi ke Detail Produk
+ API — Data produk & login dari DummyJSON, dengan status loading / success / error yang jelas
 
-## Learn more
 
-To learn more about developing your project with Expo, look at the following resources:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+🛠️ Tech Stack
 
-## Join the community
 
-Join our community of developers creating universal apps.
+Framework: React Native + Expo (Expo Router — file-based routing)
+Bahasa: TypeScript
+State Management: React Context API (useContext, useState)
+Navigasi: expo-router (Stack + Bottom Tabs)
+Icon: @expo/vector-icons (Feather)
+Font: Fraunces & Nunito (@expo-google-fonts)
+API: DummyJSON — endpoint /products dan /auth/login
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+
+
+🚀 Cara Menjalankan
+
+
+Clone repository ini:
+
+
+bash   git clone <URL_REPO_INI>
+   cd KampusMarket
+
+
+Install dependencies:
+
+
+bash   npm install
+
+
+Jalankan development server:
+
+
+bash   npx expo start
+
+
+Scan QR code dengan aplikasi Expo Go (Android/iOS), atau tekan w untuk membuka di browser.
+
+
+Kredensial Login (simulasi DummyJSON)
+
+Karena login memakai endpoint sungguhan dummyjson.com/auth/login, gunakan akun contoh berikut untuk masuk:
+
+Username: emilys
+Password: emilyspass
+
+Atau bisa juga melalui halaman Daftar Akun untuk membuat akun simulasi baru.
+
+
+📂 Struktur Folder Utama
+
+app/
+├── _layout.tsx           # Root layout: font loading, theme, Auth & Cart provider
+├── index.tsx              # Gerbang pengecekan status login
+├── login.tsx               # Halaman Login
+├── register.tsx             # Halaman Daftar Akun
+├── (tabs)/
+│   ├── _layout.tsx          # Tab bar: Home, Keranjang, Profil
+│   ├── home.tsx              # Katalog produk + search + filter kategori
+│   ├── cart.tsx               # Keranjang
+│   └── profile.tsx             # Profil + logout
+└── product/
+    └── [id].tsx                # Detail Produk (dynamic route)
+
+components/ui/            # Button, InputField, ProductCard (reusable)
+context/                   # AuthContext, CartContext (state global)
+lib/api/                    # Fungsi fetch ke DummyJSON
+constants/theme.ts           # Design tokens (warna, radius, shadow, font)
+types/product.ts              # TypeScript interface data produk
+
+
+🎥 Video Demo
+
+[Tautan video demo di sini — YouTube/Google Drive]
+
+
+🔗 Repository
+
+[Tautan GitHub repository di sini]
+
+
+📝 Catatan Pengembangan
+- Data keranjang bersifat sementara (in-memory), akan reset saat aplikasi ditutup — sesuai cakupan MVP yang tidak memerlukan backend sendiri.
+- Fitur "Chat Penjual" pada halaman Detail Produk merupakan placeholder untuk pengembangan lebih lanjut.
+- Aplikasi hanya mendukung light mode, sesuai dengan satu palet warna pada design system yang digunakan.
