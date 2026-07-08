@@ -107,13 +107,13 @@ types/product.ts          # TypeScript interface data produk
 
 ## Video Demo
 
-[Tautan video demo di sini — YouTube/Google Drive]
+https://youtu.be/EDgeqy5AVKo
 
 ---
 
 ## Repository
 
-[Tautan GitHub repository di sini]
+https://github.com/MuhammadAidil24/KampusMarket
 
 ---
 
